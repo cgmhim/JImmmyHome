@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0078d4">
+<title>吉米大夫常用網頁</title>
+<style>
+:root{
+  --accent:#0078d4; --accent-soft:color-mix(in srgb,var(--accent) 11%,transparent);
+  --bg:#f3f3f3; --card:#fff; --ink:#1b1b1b; --soft:#616161; --line:#e3e3e3;
+  --shadow:0 1.6px 3.6px rgba(0,0,0,.13),0 .3px .9px rgba(0,0,0,.11);
+  --shadow-h:0 6.4px 14.4px rgba(0,0,0,.18),0 1.2px 3.6px rgba(0,0,0,.12);
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b1b1b;--card:#2b2b2b;--ink:#f2f2f2;--soft:#a8a8a8;--line:#3d3d3d;
+    --shadow:0 1.6px 3.6px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:var(--card);box-shadow:var(--shadow)}
+.bar{max-width:1320px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;font-weight:700;font-size:18px}
+.logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#000));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.search{flex:1;max-width:680px;margin:0 auto;display:flex;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--card)}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:10px 6px 10px 18px;outline:none}
+.search button{border:0;background:var(--accent);color:#fff;padding:0 18px;cursor:pointer;font-weight:600}
+.right{display:flex;align-items:center;gap:10px;flex:none}
+.clock{text-align:right;line-height:1.2}
+.clock b{display:block;font-size:17px;font-weight:600}
+.clock small{color:var(--soft);font-size:12px}
+.ibtn{width:36px;height:36px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:17px}
+.ibtn:hover{background:var(--accent-soft)}
+.ibtn[aria-pressed=true]{background:var(--accent);color:#fff}
+
+.nav{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;border:0;background:transparent;cursor:pointer;padding:10px 14px;font-weight:600;color:var(--soft);
+  border-bottom:3px solid transparent;display:flex;align-items:center;gap:7px}
+.nav button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.nav button:hover{color:var(--ink);background:var(--accent-soft)}
+.nav button[aria-pressed=true]{color:var(--c);border-bottom-color:var(--c)}
+
+/* ---------- layout ---------- */
+.page{max-width:1320px;margin:0 auto;padding:18px 20px 40px}
+.greet{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+.greet h1{margin:0;font-size:24px;font-weight:600}
+.greet span{color:var(--soft)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);padding:5px 13px;border-radius:999px;cursor:pointer;font-size:13px}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid transparent;background:transparent;padding:4px 12px;border-radius:999px;cursor:pointer;color:var(--soft)}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+
+/* quick links */
+.quick{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:18px}
+.quick h2,.cat h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.qrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.q{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:var(--r);text-align:center;position:relative}
+.q:hover{background:var(--accent-soft)}
+.q .ic{width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;overflow:hidden}
+.q .ic img{width:26px;height:26px}
+.q span.t{font-size:12.5px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.q em{position:absolute;top:4px;right:10px;font-style:normal;font-size:10.5px;background:var(--accent);color:#fff;border-radius:999px;padding:0 6px}
+.qhint{color:var(--soft);font-size:12px;margin:8px 0 0}
+
+/* feed of category cards */
+.feed{columns:3 340px;column-gap:16px}
+.cat{break-inside:avoid;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin:0 0 16px;overflow:hidden;transition:box-shadow .15s}
+.cat:hover{box-shadow:var(--shadow-h)}
+.hero{height:74px;padding:14px 16px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));position:relative}
+.hero::after{content:attr(data-e);position:absolute;right:12px;top:4px;font-size:46px;opacity:.22}
+.hero h2{margin:0;color:#fff;font-size:16px;z-index:1}
+.hero small{opacity:.85;z-index:1}
+.openall{z-index:1;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
+.openall:hover{background:rgba(255,255,255,.3)}
+.list{padding:6px}
+.row{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:6px;position:relative}
+.row:hover{background:var(--accent-soft)}
+.row .ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;overflow:hidden}
+.row .ic img{width:20px;height:20px}
+.row .tx{min-width:0;flex:1}
+.row b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .n{font-size:11px;color:var(--soft)}
+.ed{display:none;gap:2px;flex:none}
+body.editing .ed{display:flex}
+body.editing .row{cursor:grab;outline:1px dashed var(--line)}
+body.editing .row.over{background:var(--accent-soft);outline-color:var(--accent)}
+.ed button{border:0;background:none;cursor:pointer;padding:3px 5px;border-radius:5px}
+.ed button:hover{background:var(--line)}
+.editbar{display:none;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+body.editing .editbar{display:flex}
+.empty{padding:50px 0;text-align:center;color:var(--soft)}
+
+/* WebSpace */
+details.ws{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-top:6px}
+details.ws summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.ws summary::-webkit-details-marker{display:none}
+details.ws summary small{font-weight:400;color:var(--soft)}
+.wsb{padding:0 18px 18px;display:grid;gap:10px}
+.wsb label{font-size:12.5px;color:var(--soft);display:block;margin-bottom:3px}
+.wsb input,.wsb textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.wsb textarea{min-height:110px;resize:vertical}
+.btn{padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.6}
+.rec{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);margin-top:8px}
+.rec>div{display:flex;justify-content:space-between;gap:10px}
+.rec small{display:block;color:var(--soft)}
+.rec pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font:13px/1.5 inherit;max-height:180px;overflow:auto}
+.rec button{border:0;background:none;color:var(--soft);cursor:pointer}
+.rec button:hover{color:#d13438}
+.note{color:var(--soft);font-size:13px}
+
+footer{text-align:center;color:var(--soft);font-size:12.5px;padding:8px 20px 34px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#323130;color:#fff;padding:9px 16px;border-radius:6px;z-index:60}
+
+dialog{border:0;border-radius:var(--r);background:var(--card);color:var(--ink);padding:22px;width:min(440px,92vw);box-shadow:var(--shadow-h)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px}
+dialog label{display:block;font-size:12.5px;color:var(--soft);margin:10px 0 3px}
+dialog input[type=text],dialog select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+@media (max-width:760px){
+  .bar{flex-wrap:wrap;gap:8px;padding:8px 14px}
+  .search{order:3;flex:1 1 100%;max-width:none}
+  .clock{display:none}
+  .page{padding:14px}
+  .nav{padding:0 8px}
+  .feed{columns:1}
+  .greet h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#"><span class="logo">Δ</span><span>吉米大夫</span></a>
+    <form class="search" id="sform" role="search">
+      <input id="q" type="search" placeholder="搜尋網站，或按 Enter 以 Bing 搜尋網路" autocomplete="off">
+      <button type="submit" aria-label="搜尋">搜尋</button>
+    </form>
+    <div class="right">
+      <div class="clock"><b id="time"></b><small id="date"></small></div>
+      <button class="ibtn" id="editBtn" aria-pressed="false" title="編輯、排序、新增">✏️</button>
+    </div>
+  </div>
+  <nav class="nav" id="profiles" aria-label="切換身分"></nav>
+</header>
+
+<div class="page">
+  <div class="greet">
+    <div><h1 id="hello"></h1><span id="subtitle"></span></div>
+    <div class="tools">
+      <button class="pill" id="bgBtn" aria-pressed="true" title="點網站時在背景分頁開啟，畫面留在本頁">⤵ 背景開啟</button>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="editbar" id="editbar">
+    <button class="pill" id="addBtn">＋ 新增網站</button>
+    <button class="pill" id="exportBtn">⬇ 匯出備份</button>
+    <button class="pill" id="importBtn">⬆ 匯入備份</button>
+    <button class="pill" id="resetBtn">↺ 還原預設</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+
+  <main id="app"></main>
+
+  <details class="ws" id="ws">
+    <summary>📝 WebSpace <small>檔案名稱與內容紀錄（儲存於 Google Sheet）</small></summary>
+    <div class="wsb">
+      <div><label for="wsName">檔案名稱</label><input id="wsName" type="text" placeholder="例如：Aortic_Dissection_20260829.html"></div>
+      <div><label for="wsText">內容</label><textarea id="wsText" placeholder="輸入或貼上內容"></textarea></div>
+      <div style="display:flex;gap:8px"><button class="btn p" id="wsSave">儲存紀錄</button><button class="btn" id="wsClear">清除</button></div>
+      <div><label for="wsFind">搜尋紀錄</label><input id="wsFind" type="text" placeholder="搜尋檔案名稱或內容"></div>
+      <div id="wsList"></div>
+    </div>
+  </details>
+</div>
+
+<footer>排序與新增的網站只存在這個瀏覽器，可用「匯出備份」帶到其他瀏覽器。<br>© 2026 Jimmy Doctor</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dlgTitle">新增網站</h3>
+    <label for="fTitle">名稱</label><input type="text" id="fTitle" required>
+    <label for="fUrl">網址</label><input type="text" id="fUrl" placeholder="https://" required>
+    <label for="fDesc">說明（選填）</label><input type="text" id="fDesc">
+    <label for="fIcon">圖示（一個符號或字母）</label><input type="text" id="fIcon" maxlength="3" placeholder="📌">
+    <label for="fCat">分類</label><select id="fCat"></select>
+    <div class="acts"><button class="btn" type="button" id="fCancel">取消</button><button class="btn p" type="submit">儲存</button></div>
+  </form>
+</dialog>
+
+<script>
+const PROFILES=[
+ {id:"jimmy",name:"吉米大夫",sub:"AI、醫療、工作與生活的常用入口",color:"#0078d4"},
+ {id:"delta",name:"載塔駐廠",sub:"廠區臨場服務與日常工具",color:"#0f766e"},
+ {id:"cgu",name:"我的對的學堂",sub:"教學、研究與學校信箱",color:"#7c3aed"},
+ {id:"ntsu",name:"我的好學堂",sub:"教學與研究入口",color:"#ea580c"},
+ {id:"med",name:"白房子醫用",sub:"塑膠醫療體系、臨床雲端與醫療資訊",color:"#dc2626"},
+ {id:"admin",name:"白房子行政",sub:"塑膠醫療體系行政與通訊",color:"#4338ca"}
+];
+const CATS=[
+ {id:"ai",name:"AI 人工智慧",hint:"對話・研究・寫作",e:"🤖",g:["#0078d4","#5b3fd0"]},
+ {id:"clinic",name:"臨床與健康",hint:"查證・排班・報備",e:"🩺",g:["#0f9d8a","#0b6e8a"]},
+ {id:"cgmh",name:"塑膠體系",hint:"雲端・學習・通訊",e:"🏥",g:["#d13438","#a4262c"]},
+ {id:"mail",name:"信箱",hint:"",e:"✉️",g:["#ca5010","#e08a1e"]},
+ {id:"work",name:"工作與開發",hint:"筆記・Office・程式",e:"🗂️",g:["#2d6cdf","#1b3f8f"]},
+ {id:"web",name:"資訊與社群",hint:"新聞・影音・股市",e:"🌐",g:["#498205","#107c10"]}
+];
+const DEFAULTS=[
+ {id:"chatgpt",c:"ai",t:"ChatGPT",d:"寫作、研究、分析、程式設計",u:"https://chatgpt.com/",i:"◎",star:1},
+ {id:"claude",c:"ai",t:"Claude",d:"長文、推理與文件處理",u:"https://claude.ai/",i:"C",star:1},
+ {id:"grok",c:"ai",t:"Grok",d:"即時資訊與推理",u:"https://grok.com/",i:"X"},
+ {id:"gemini",c:"ai",t:"Gemini",d:"問答、研究、規劃與學習",u:"https://gemini.google.com/",i:"✦"},
+ {id:"perplexity",c:"ai",t:"Perplexity AI",d:"附出處的 AI 搜尋與研究",u:"https://www.perplexity.ai/",i:"P"},
+ {id:"notebook",c:"ai",t:"NotebookLM",d:"用自己的文件做研究與筆記",u:"https://notebooklm.google.com/",i:"▤"},
+ {id:"writeai",c:"ai",t:"寫作 AI 工具專區",d:"Perplexity、Gamma、Napkin AI、ElevenLabs 等",u:"AITopic/WritingAIPorta.html",i:"✍️"},
+
+ {id:"clintool",c:"clinic",t:"臨床工具集",d:"急診醫學計算機與處置指引",u:"https://cgmherlink-hub.github.io/ClinicalTool/",i:"🩺",star:1},
+ {id:"report",c:"clinic",t:"廠區報備",d:"臨場健康服務與報備資料管理",u:"https://cgmherlink-hub.github.io/ReportData/",i:"📋"},
+ {id:"utd",c:"clinic",t:"UpToDate",d:"臨床醫學實證資料庫",u:"https://www.uptodate.com",i:"📚",star:1},
+ {id:"emyway",c:"clinic",t:"EmyWay",d:"大夫行事曆與排班系統",u:"https://emyway.jct.org.tw/calendar/#/fc",i:"📅",star:1},
+ {id:"clinicalkey",c:"clinic",t:"ClinicalKey",d:"臨床醫學資料庫・登入帳號為信箱",u:"https://www.clinicalkey.com/#!/",i:"🔑"},
+ {id:"dhealth",c:"clinic",t:"Delta Health Page",d:"健康資訊與醫療資源入口",u:"https://hmstw-admin.deltaww.com/es-delta/",i:"❤️"},
+ {id:"vital",c:"clinic",t:"粒粒生技",d:"產品介紹與保健資訊",u:"https://sites.google.com/view/vitalgrans/home?authuser=0",i:"🌾"},
+
+ {id:"cloud",c:"cgmh",t:"塑膠雲端",d:"塑膠紀念白房子雲端服務",u:"https://cloud.cgmh.org.tw/",i:"🏥",star:1},
+ {id:"learn",c:"cgmh",t:"塑膠學習網",d:"數位學習與課程平台",u:"https://llg.cgmh.org.tw/",i:"🎓"},
+ {id:"msg",c:"cgmh",t:"塑膠即時通",d:"體系內部即時通訊",u:"https://cghmesg.cgmh.org.tw/",i:"💬"},
+
+ {id:"gmail",c:"mail",t:"Gmail",d:"Google 電子郵件",u:"https://mail.google.com/mail/u/0/#inbox",i:"✉️",star:1},
+ {id:"hinet",c:"mail",t:"Hinet 信箱",d:"中華電信 Webmail",u:"https://webmail.hinet.net/",i:"📧"},
+ {id:"cgumail",c:"mail",t:"我的對的學堂信箱",d:"學校電子郵件系統",u:"https://mail01.cgu.edu.tw",i:"📧"},
+
+ {id:"blogger",c:"work",t:"Blogger",d:"吉米大夫部落格文章管理",u:"https://www.blogger.com/blog/posts/8498723086197321217",i:"B"},
+ {id:"evernote",c:"work",t:"Evernote",d:"筆記、任務與知識管理",u:"https://evernote.com/",i:"E"},
+ {id:"office",c:"work",t:"Microsoft 365",d:"Word、Excel、PowerPoint、Outlook、OneDrive",u:"https://www.office.com/",i:"▦"},
+ {id:"github",c:"work",t:"GitHub",d:"個人主頁專案原始碼",u:"https://github.com/DeltaOnDutyDoctor/DrDeltaChenHomePage",i:"🐙"},
+ {id:"browsers",c:"work",t:"Portable Browsers",d:"免安裝可攜式瀏覽器下載",u:"BrowserDownload/PortableBrowserDownload.html",i:"🌐"},
+ {id:"wayground",c:"work",t:"Wayground",d:"互動式測驗與課堂教學平台",u:"https://wayground.com/explore/admin",i:"🎯"},
+
+ {id:"fb",c:"web",t:"Facebook",d:"貼文、訊息、社團與粉絲專頁",u:"https://www.facebook.com/",i:"f"},
+ {id:"yt",c:"web",t:"YouTube",d:"醫學教育、演講與新聞",u:"https://www.youtube.com/",i:"▶"},
+ {id:"yahoo",c:"web",t:"Yahoo! 奇摩",d:"新聞、氣象與生活資訊",u:"https://tw.yahoo.com/",i:"Y!"},
+ {id:"stock",c:"web",t:"Yahoo! 股市",d:"台股、美股與財經新聞",u:"https://tw.stock.yahoo.com/",i:"📈"}
+];
+const WS_API_URL="https://script.google.com/macros/s/AKfycbx-GzQCysu0nQU0V586ihU6q9JuyHnkniND8v5nsNorKQdUOvhHSQNXqxD-rN11lwT-/exec";
+
+/* ---------- state ---------- */
+const KEY="jimmy_msn_portal_v1";
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const saved=store.get(KEY,null);
+const S={cards:saved&&Array.isArray(saved.cards)?saved.cards:clone(DEFAULTS),clicks:saved&&saved.clicks||{},profile:"jimmy",cat:"",q:"",editing:false,bg:store.get("jimmy_msn_bg",true)};
+const persist=()=>store.set(KEY,{cards:S.cards,clicks:S.clicks});
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ck=c=>S.profile+":"+c.id;
+const PINNED=["gmail"];
+
+/* ---------- icons ---------- */
+function icon(c){
+  let host=""; try{ if(/^https?:/i.test(c.u)) host=new URL(c.u).hostname; }catch(e){}
+  const f=esc(c.i||"🔗");
+  if(!host) return `<span class="ic">${f}</span>`;
+  return `<span class="ic"><img alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain=${host}&sz=64" data-f="${f}" onerror="this.parentNode.textContent=this.dataset.f"></span>`;
+}
+
+/* ---------- header ---------- */
+function tick(){
+  const d=new Date();
+  $("time").textContent=d.toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit",hour12:false});
+  $("date").textContent=d.toLocaleDateString("zh-TW",{month:"long",day:"numeric",weekday:"long"});
+  const h=d.getHours();
+  $("hello").textContent=(h<5?"夜深了":h<12?"早安":h<18?"午安":"晚安")+"，吉米大夫";
+}
+tick(); setInterval(tick,30000);
+
+function setProfile(id,push){
+  if(!PROFILES.some(p=>p.id===id)) id="jimmy";
+  S.profile=id;
+  const p=PROFILES.find(x=>x.id===id);
+  document.documentElement.style.setProperty("--accent",p.color);
+  document.querySelector('meta[name="theme-color"]').content=p.color;
+  document.title=p.name+"｜吉米大夫常用網頁";
+  $("subtitle").textContent=p.sub;
+  store.set("jimmy_msn_profile",id);
+  if(push) history.replaceState(null,"","#"+id);
+  $("profiles").innerHTML=PROFILES.map(x=>`<button style="--c:${x.color}" data-p="${x.id}" aria-pressed="${x.id===id}"><i></i>${esc(x.name)}</button>`).join("");
+  render();
+}
+
+/* ---------- render ---------- */
+const hit=(c,q)=>!q||(c.t+" "+(c.d||"")+" "+c.u).toLowerCase().includes(q);
+function row(c){
+  const n=S.clicks[ck(c)]||0;
+  return `<div class="row" data-id="${esc(c.id)}"${S.editing?' draggable="true"':''}>
+    <a class="hit" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer" style="display:contents">
+      ${icon(c)}<span class="tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>${n?`<span class="n">${n}</span>`:""}
+    </a>
+    <span class="ed"><button data-act="edit" title="編輯">✏️</button><button data-act="del" title="刪除">🗑️</button></span>
+  </div>`;
+}
+function render(){
+  const q=S.q.trim().toLowerCase();
+  const pool=S.cards;
+  $("chips").innerHTML=`<button class="chip" data-cat="" aria-pressed="${S.cat===""}">全部 ${pool.length}</button>`+
+    CATS.map(k=>{const n=pool.filter(c=>c.c===k.id).length;return n||S.editing?`<button class="chip" data-cat="${k.id}" aria-pressed="${S.cat===k.id}">${k.e} ${k.name} ${n}</button>`:""}).join("");
+
+  let html="";
+  if(!q&&!S.cat){
+    const pinned=PINNED.map(id=>pool.find(c=>c.id===id)).filter(Boolean);
+    const rest=pool.filter(c=>!PINNED.includes(c.id));
+    let top=rest.filter(c=>S.clicks[ck(c)]).sort((a,b)=>S.clicks[ck(b)]-S.clicks[ck(a)]);
+    const ranked=top.length>0;
+    if(!ranked) top=rest.filter(c=>c.star);
+    top=pinned.concat(top).slice(0,12);
+    if(top.length) html+=`<section class="quick"><h2>⭐ 常用網站</h2><div class="qrow">${top.map(c=>{
+      const n=S.clicks[ck(c)]||0;
+      return `<a class="q hit" data-id="${esc(c.id)}" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${icon(c)}<span class="t">${esc(c.t)}</span>${n?`<em>${n}</em>`:""}</a>`}).join("")}</div>
+      <p class="qhint">Gmail 固定在最前，其餘${ranked?"依點擊次數排序":"點擊後自動依使用頻率排序"}</p></section>`;
+  }
+  let cards="";
+  CATS.forEach(k=>{
+    if(S.cat&&S.cat!==k.id) return;
+    const list=pool.filter(c=>c.c===k.id&&hit(c,q));
+    if(!list.length&&!(S.editing&&!q)) return;
+    cards+=`<section class="cat" id="cat-${k.id}">
+      <div class="hero" data-e="${k.e}" style="--g1:${k.g[0]};--g2:${k.g[1]}">
+        <div><h2>${k.name}</h2>${k.hint?`<small>${k.hint}</small>`:""}</div>
+        ${k.id==="ai"&&list.length?`<button class="openall" data-openall="ai" title="在背景分頁一次開啟全部 AI 網站">全部開啟 ${list.length}</button>`:""}
+      </div><div class="list">${list.map(row).join("")}</div></section>`;
+  });
+  if(cards) html+=`<div class="feed">${cards}</div>`;
+  if(!cards&&q) html+=`<div class="empty">找不到符合的網站。按 Enter 可用 Bing 搜尋「${esc(S.q)}」。</div>`;
+  $("app").innerHTML=html;
+}
+
+/* ---------- interactions ---------- */
+function countClick(id){const k=S.profile+":"+id;S.clicks[k]=(S.clicks[k]||0)+1;persist()}
+function openBg(url){
+  const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";
+  document.body.appendChild(a);
+  const mac=/Mac|iPhone|iPad/.test(navigator.platform);
+  a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window,ctrlKey:!mac,metaKey:mac}));
+  a.remove();
+}
+let tt;function toast(m){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),3200)}
+
+$("app").addEventListener("click",e=>{
+  const oa=e.target.closest("[data-openall]");
+  if(oa&&!S.editing){
+    const list=S.cards.filter(c=>c.c===oa.dataset.openall);
+    list.forEach(c=>{countClick(c.id);openBg(new URL(c.u,location.href).href)});
+    toast(`已在背景開啟 ${list.length} 個網站`);return;
+  }
+  const act=e.target.closest("[data-act]");
+  const el=e.target.closest("[data-id]");
+  if(act&&el){
+    e.preventDefault();const id=el.dataset.id;
+    if(act.dataset.act==="edit") openDialog(id);
+    if(act.dataset.act==="del"&&confirm("確定要刪除這個網站嗎？")){S.cards=S.cards.filter(c=>c.id!==id);persist();render()}
+    return;
+  }
+  const h=e.target.closest("a.hit");
+  if(!h) return;
+  if(S.editing){e.preventDefault();return}
+  countClick(h.closest("[data-id]").dataset.id);
+  const plain=e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
+  if(S.bg&&plain){e.preventDefault();openBg(h.href)}
+});
+$("app").addEventListener("auxclick",e=>{const h=e.target.closest("a.hit");if(h&&!S.editing&&e.button===1)countClick(h.closest("[data-id]").dataset.id)});
+
+/* drag & drop (edit mode) */
+let dragId=null;
+$("app").addEventListener("dragstart",e=>{const t=e.target.closest(".row");if(t){dragId=t.dataset.id;e.dataTransfer.effectAllowed="move"}});
+$("app").addEventListener("dragover",e=>{const t=e.target.closest(".row, .cat");if(t&&dragId){e.preventDefault();if(t.classList.contains("row"))t.classList.add("over")}});
+$("app").addEventListener("dragleave",e=>{const t=e.target.closest(".row");if(t)t.classList.remove("over")});
+$("app").addEventListener("drop",e=>{
+  e.preventDefault();if(!dragId)return;
+  const t=e.target.closest(".row"),g=e.target.closest(".cat");
+  const from=S.cards.findIndex(c=>c.id===dragId);const mv=S.cards.splice(from,1)[0];
+  if(t&&t.dataset.id!==dragId){const to=S.cards.findIndex(c=>c.id===t.dataset.id);mv.c=S.cards[to].c;S.cards.splice(to,0,mv)}
+  else if(g){mv.c=g.id.slice(4);S.cards.push(mv)}
+  else S.cards.splice(from,0,mv);
+  dragId=null;persist();render();
+});
+$("app").addEventListener("dragend",()=>{dragId=null;render()});
+
+$("profiles").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)setProfile(b.dataset.p,true)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;S.cat=S.cat===b.dataset.cat?"":b.dataset.cat;render()});
+
+$("q").addEventListener("input",e=>{S.q=e.target.value;render()});
+$("q").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";S.q="";render();e.target.blur()}});
+$("sform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=S.q.trim();if(!q)return;
+  const a=document.querySelector("#app .row a.hit");
+  if(a){countClick(a.closest("[data-id]").dataset.id);window.open(a.href,"_blank","noopener")}
+  else window.open("https://www.bing.com/search?q="+encodeURIComponent(q),"_blank","noopener");
+});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+
+$("bgBtn").addEventListener("click",()=>{
+  S.bg=!S.bg;store.set("jimmy_msn_bg",S.bg);$("bgBtn").setAttribute("aria-pressed",S.bg);
+  toast(S.bg?"背景開啟：點網站會在背景分頁開啟，畫面留在這裡":"一般開啟：點網站會直接跳到新分頁");
+});
+$("editBtn").addEventListener("click",()=>{
+  S.editing=!S.editing;document.body.classList.toggle("editing",S.editing);
+  $("editBtn").setAttribute("aria-pressed",S.editing);render();
+});
+
+/* dialog */
+let editingId=null;
+$("fCat").innerHTML=CATS.map(k=>`<option value="${k.id}">${k.e} ${k.name}</option>`).join("");
+function openDialog(id){
+  editingId=id||null;const c=id?S.cards.find(x=>x.id===id):null;
+  $("dlgTitle").textContent=c?"編輯網站":"新增網站";
+  $("fTitle").value=c?c.t:"";$("fUrl").value=c?c.u:"";$("fDesc").value=c?(c.d||""):"";
+  $("fIcon").value=c?(c.i||""):"";$("fCat").value=c?c.c:(S.cat||"work");
+  $("dlg").showModal();
+}
+$("addBtn").addEventListener("click",()=>openDialog());
+$("fCancel").addEventListener("click",()=>$("dlg").close());
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  let url=$("fUrl").value.trim();
+  if(!/:\/\//.test(url)&&!/\.html?$/i.test(url)) url="https://"+url;
+  const data={t:$("fTitle").value.trim(),u:url,d:$("fDesc").value.trim(),i:$("fIcon").value.trim()||"📌",c:$("fCat").value};
+  if(editingId) Object.assign(S.cards.find(c=>c.id===editingId),data);
+  else S.cards.push({id:"u"+Date.now(),...data});
+  persist();$("dlg").close();render();
+});
+
+/* reset / backup */
+$("resetBtn").addEventListener("click",()=>{if(!confirm("還原預設網站清單？你新增與排序的內容會被清除，點擊紀錄會保留。"))return;S.cards=clone(DEFAULTS);persist();render()});
+$("exportBtn").addEventListener("click",()=>{
+  const b=new Blob([JSON.stringify({cards:S.cards,clicks:S.clicks},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jimmy-portal-backup.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);
+    if(!Array.isArray(d.cards)||!d.cards.every(c=>c.id&&c.t&&c.u&&c.c))throw new Error("格式不符");
+    S.cards=d.cards;S.clicks=d.clicks||{};persist();render()}catch(err){alert("匯入失敗："+err.message)}e.target.value=""};
+  r.readAsText(f);
+});
+
+/* WebSpace */
+let wsCache=[],wsLoaded=false;
+async function wsCall(opts,query){const res=await fetch(WS_API_URL+(query||""),opts);const d=await res.json();if(!d.success)throw new Error(d.error||"操作失敗");return d}
+async function wsLoad(){
+  $("wsList").innerHTML=`<p class="note">讀取中…</p>`;
+  try{wsCache=(await wsCall({},"?action=list")).records;wsLoaded=true;wsRender()}
+  catch(err){$("wsList").innerHTML=`<p class="note">無法連線至 Google Sheet：${esc(err.message)}</p>`}
+}
+function wsRender(){
+  const s=$("wsFind").value.trim().toLowerCase();
+  const list=wsCache.filter(r=>(r.filename+" "+r.content).toLowerCase().includes(s));
+  $("wsList").innerHTML=list.length?list.map(r=>`<div class="rec"><div><div><b>📁 ${esc(r.filename)}</b><small>${esc(r.date)}</small></div>
+    <button data-del="${esc(r.id)}">刪除</button></div><pre>${esc(r.content)}</pre></div>`).join(""):`<p class="note">目前沒有紀錄。</p>`;
+}
+$("ws").addEventListener("toggle",()=>{if($("ws").open&&!wsLoaded)wsLoad()});
+$("wsFind").addEventListener("input",wsRender);
+$("wsClear").addEventListener("click",()=>{$("wsName").value="";$("wsText").value=""});
+$("wsSave").addEventListener("click",async()=>{
+  const filename=$("wsName").value.trim(),content=$("wsText").value.trim();
+  if(!filename||!content){alert("請輸入檔案名稱與內容。");return}
+  const b=$("wsSave");b.disabled=true;b.textContent="儲存中…";
+  try{await wsCall({method:"POST",body:JSON.stringify({action:"add",filename,content})});$("wsName").value="";$("wsText").value="";await wsLoad()}
+  catch(err){alert("儲存失敗："+err.message)}
+  b.disabled=false;b.textContent="儲存紀錄";
+});
+$("wsList").addEventListener("click",async e=>{
+  const id=e.target.dataset.del;if(!id||!confirm("確定要刪除這筆紀錄嗎？"))return;
+  try{await wsCall({method:"POST",body:JSON.stringify({action:"delete",id})});await wsLoad()}catch(err){alert("刪除失敗："+err.message)}
+});
+
+/* boot: #delta, #cgu … deep-link to a profile */
+$("bgBtn").setAttribute("aria-pressed",S.bg);
+setProfile((location.hash||"").slice(1)||store.get("jimmy_msn_profile","jimmy"),false);
+window.addEventListener("hashchange",()=>setProfile((location.hash||"").slice(1),false));
+</script>
+</body>
+</html>
