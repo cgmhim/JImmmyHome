@@ -222,6 +222,12 @@ const PROFILES=[
 ];
 const CATS=[
  {id:"ai",name:"AI 人工智慧",hint:"對話・研究・寫作",e:"🤖",g:["#0078d4","#5b3fd0"]},
+ {id:"general-ai",name:"通用 AI 助理",hint:"日常問答與工作協助",e:"💡",g:["#2563eb","#06b6d4"]},
+ {id:"ai-dev",name:"AI 模型與開發",hint:"模型・資料集・開發工具",e:"🧰",g:["#7c3aed","#4f46e5"]},
+ {id:"research",name:"AI 學術搜尋與實證研究",hint:"學術文獻・研究證據",e:"🔎",g:["#0f766e","#14b8a6"]},
+ {id:"literature",name:"文獻探索與引用關聯分析",hint:"相關文獻・引用關係",e:"🕸️",g:["#9333ea","#c026d3"]},
+ {id:"writing",name:"學術寫作與論文潤稿",hint:"學術英文・論文編修",e:"✍️",g:["#c2410c","#f97316"]},
+ {id:"learning",name:"教育與學習平台",hint:"課程・教學・學習",e:"🎓",g:["#15803d","#65a30d"]},
  {id:"clinic",name:"臨床與健康",hint:"查證・排班・報備",e:"🩺",g:["#0f9d8a","#0b6e8a"]},
  {id:"cgmh",name:"塑膠體系",hint:"雲端・學習・通訊",e:"🏥",g:["#d13438","#a4262c"]},
  {id:"mail",name:"信箱",hint:"",e:"✉️",g:["#ca5010","#e08a1e"]},
@@ -236,6 +242,20 @@ const DEFAULTS=[
  {id:"perplexity",c:"ai",t:"Perplexity AI",d:"附出處的 AI 搜尋與研究",u:"https://www.perplexity.ai/",i:"P"},
  {id:"notebook",c:"ai",t:"NotebookLM",d:"用自己的文件做研究與筆記",u:"https://notebooklm.google.com/",i:"▤"},
  {id:"writeai",c:"ai",t:"寫作 AI 工具專區",d:"Perplexity、Gamma、Napkin AI、ElevenLabs 等",u:"AITopic/WritingAIPorta.html",i:"✍️"},
+
+ {id:"copilot",c:"general-ai",t:"Microsoft Copilot",d:"Microsoft 提供的 AI 助理",u:"https://www.microsoft.com/zh-tw/copilot",i:"✦"},
+ {id:"huggingface",c:"ai-dev",t:"Hugging Face",d:"AI 模型與機器學習資源平台",u:"https://huggingface.co/",i:"🤗"},
+
+ {id:"consensus",c:"research",t:"Consensus",d:"以學術研究文獻搜尋問題與研究證據",u:"https://consensus.app/",i:"🔎"},
+ {id:"elicit",c:"research",t:"Elicit",d:"協助搜尋與整理學術研究文獻",u:"https://elicit.com/",i:"📑"},
+ {id:"scispace",c:"research",t:"SciSpace",d:"搜尋與閱讀學術論文的研究工具",u:"https://scispace.com/",i:"📄"},
+ {id:"semantic-scholar",c:"research",t:"Semantic Scholar",d:"學術論文搜尋與研究探索平台",u:"https://www.semanticscholar.org/",i:"📚"},
+
+ {id:"connected-papers",c:"literature",t:"Connected Papers",d:"以圖譜探索相關學術論文",u:"https://www.connectedpapers.com/",i:"🕸️"},
+ {id:"researchrabbit",c:"literature",t:"ResearchRabbit",d:"探索相關研究文獻與作者關聯",u:"https://www.researchrabbit.ai/",i:"🐇"},
+
+ {id:"paperpal",c:"writing",t:"Paperpal",d:"學術寫作與論文編修工具",u:"https://paperpal.com/home-v4?gad_source=1&gad_campaignid=20526302782&gbraid=0AAAAABhGpQUszMInUO5AE9lAak8eXaosM&gclid=CjwKCAiA54PZBhAqEiwAqaOYd3-x75blZ1yzdJZUO3QggVLo-eCn51ayWfM8e0XNDzUWuvyzhYTxDRoCWhUQAvD_BwE",i:"✍️"},
+ {id:"ntsu-eeclass",c:"learning",t:"NTSU ee-Class",d:"國立體育大學 ee-Class 課程與學習平台",u:"https://eeclass2.ntsu.edu.tw/",i:"🎓"},
 
  {id:"clintool",c:"clinic",t:"臨床工具集",d:"急診醫學計算機與處置指引",u:"https://cgmherlink-hub.github.io/ClinicalTool/",i:"🩺",star:1},
  {id:"report",c:"clinic",t:"廠區報備",d:"臨場健康服務與報備資料管理",u:"https://cgmherlink-hub.github.io/ReportData/",i:"📋"},
@@ -265,15 +285,35 @@ const DEFAULTS=[
  {id:"yahoo",c:"web",t:"Yahoo! 奇摩",d:"新聞、氣象與生活資訊",u:"https://tw.yahoo.com/",i:"Y!"},
  {id:"stock",c:"web",t:"Yahoo! 股市",d:"台股、美股與財經新聞",u:"https://tw.stock.yahoo.com/",i:"📈"}
 ];
+const NEW_DEFAULT_IDS=new Set([
+ "copilot","huggingface","consensus","semantic-scholar","scispace",
+ "researchrabbit","connected-papers","elicit","paperpal","ntsu-eeclass"
+]);
 const WS_API_URL="https://script.google.com/macros/s/AKfycbx-GzQCysu0nQU0V586ihU6q9JuyHnkniND8v5nsNorKQdUOvhHSQNXqxD-rN11lwT-/exec";
 
 /* ---------- state ---------- */
 const KEY="jimmy_msn_portal_v1";
+const CATALOG_VERSION=2;
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const urlKey=u=>{try{const x=new URL(u,location.href);return(x.origin+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return String(u||"").split(/[?#]/)[0].replace(/\/+$/,"").toLowerCase()}};
 const saved=store.get(KEY,null);
-const S={cards:saved&&Array.isArray(saved.cards)?saved.cards:clone(DEFAULTS),clicks:saved&&saved.clicks||{},profile:"jimmy",cat:"",q:"",editing:false,bg:store.get("jimmy_msn_bg",true)};
-const persist=()=>store.set(KEY,{cards:S.cards,clicks:S.clicks});
+const savedCards=saved&&Array.isArray(saved.cards)?saved.cards:null;
+const initialCards=savedCards?savedCards:clone(DEFAULTS);
+if(savedCards&&(saved.catalogVersion||0)<CATALOG_VERSION){
+  const knownIds=new Set(initialCards.map(c=>c.id));
+  const knownUrls=new Set(initialCards.map(c=>urlKey(c.u)));
+  DEFAULTS.filter(c=>NEW_DEFAULT_IDS.has(c.id)).forEach(c=>{
+    if(!knownIds.has(c.id)&&!knownUrls.has(urlKey(c.u))){
+      initialCards.push(clone(c));
+      knownIds.add(c.id);
+      knownUrls.add(urlKey(c.u));
+    }
+  });
+}
+const S={cards:initialCards,clicks:saved&&saved.clicks||{},profile:"jimmy",cat:"",q:"",editing:false,bg:store.get("jimmy_msn_bg",true)};
+const persist=()=>store.set(KEY,{cards:S.cards,clicks:S.clicks,catalogVersion:CATALOG_VERSION});
+if(savedCards&&(saved.catalogVersion||0)<CATALOG_VERSION) persist();
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const ck=c=>S.profile+":"+c.id;
