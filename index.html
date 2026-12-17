@@ -230,6 +230,9 @@ const CATS=[
  {id:"learning",name:"教育與學習平台",hint:"課程・教學・學習",e:"🎓",g:["#15803d","#65a30d"]},
  {id:"clinic",name:"臨床與健康",hint:"查證・排班・報備",e:"🩺",g:["#0f9d8a","#0b6e8a"]},
  {id:"cgmh",name:"塑膠體系",hint:"雲端・學習・通訊",e:"🏥",g:["#d13438","#a4262c"]},
+ {id:"irb",name:"IRB",hint:"人體研究與試驗管理",e:"📋",g:["#be123c","#f43f5e"]},
+ {id:"department",name:"科內",hint:"科內入口與工作平台",e:"🏢",g:["#0369a1","#0ea5e9"]},
+ {id:"personal",name:"個人主頁",hint:"個人專案與資訊入口",e:"🏠",g:["#4f46e5","#7c3aed"]},
  {id:"mail",name:"信箱",hint:"",e:"✉️",g:["#ca5010","#e08a1e"]},
  {id:"work",name:"工作與開發",hint:"筆記・Office・程式",e:"🗂️",g:["#2d6cdf","#1b3f8f"]},
  {id:"web",name:"資訊與社群",hint:"新聞・影音・股市",e:"🌐",g:["#498205","#107c10"]}
@@ -268,6 +271,11 @@ const DEFAULTS=[
  {id:"cloud",c:"cgmh",t:"塑膠雲端",d:"塑膠紀念白房子雲端服務",u:"https://cloud.cgmh.org.tw/",i:"🏥",star:1},
  {id:"learn",c:"cgmh",t:"塑膠學習網",d:"數位學習與課程平台",u:"https://llg.cgmh.org.tw/",i:"🎓"},
  {id:"msg",c:"cgmh",t:"塑膠即時通",d:"體系內部即時通訊",u:"https://cghmesg.cgmh.org.tw/",i:"💬"},
+ {id:"irb-main",c:"irb",t:"IRB",d:"人體研究與試驗審查入口",u:"https://www1.cgmh.org.tw/intr/intr1/c0040/index.aspx",i:"📋",star:1},
+ {id:"hrpms",c:"irb",t:"HRPMS",d:"人體研究計畫管理系統",u:"https://cghhrpms.cgmh.org.tw/HRPMS/wFrmLogin.aspx?ReturnUrl=%2fHRPMS",i:"🗂️",star:1},
+ {id:"department-lnke",c:"department",t:"科內入口",d:"科內工作平台登入",u:"https://lnkemergency.xms.tw/index/login?next=%2F",i:"🏢",star:1},
+ {id:"cgmhim-home",c:"personal",t:"cgmhim",d:"cgmhim 個人主頁",u:"https://cgmhim.github.io/JImmmyHome/",i:"Δ",star:1},
+ {id:"drdeltachen-home",c:"personal",t:"drdeltachen",d:"DeltaDrJim 個人主頁",u:"https://jimlovelifehomepage.github.io/DeltaDrJimPage/",i:"Δ",star:1},
 
  {id:"gmail",c:"mail",t:"Gmail",d:"Google 電子郵件",u:"https://mail.google.com/mail/u/0/#inbox",i:"✉️",star:1},
  {id:"hinet",c:"mail",t:"Hinet 信箱",d:"中華電信 Webmail",u:"https://webmail.hinet.net/",i:"📧"},
@@ -287,13 +295,14 @@ const DEFAULTS=[
 ];
 const NEW_DEFAULT_IDS=new Set([
  "copilot","huggingface","consensus","semantic-scholar","scispace",
- "researchrabbit","connected-papers","elicit","paperpal","ntsu-eeclass"
+ "researchrabbit","connected-papers","elicit","paperpal","ntsu-eeclass",
+ "irb-main","hrpms","department-lnke","cgmhim-home","drdeltachen-home"
 ]);
 const WS_API_URL="https://script.google.com/macros/s/AKfycbx-GzQCysu0nQU0V586ihU6q9JuyHnkniND8v5nsNorKQdUOvhHSQNXqxD-rN11lwT-/exec";
 
 /* ---------- state ---------- */
 const KEY="jimmy_msn_portal_v1";
-const CATALOG_VERSION=2;
+const CATALOG_VERSION=3;
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const urlKey=u=>{try{const x=new URL(u,location.href);return(x.origin+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return String(u||"").split(/[?#]/)[0].replace(/\/+$/,"").toLowerCase()}};
