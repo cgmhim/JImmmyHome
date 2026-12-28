@@ -244,6 +244,7 @@ const DEFAULTS=[
  {id:"gemini",c:"ai",t:"Gemini",d:"問答、研究、規劃與學習",u:"https://gemini.google.com/",i:"✦"},
  {id:"perplexity",c:"ai",t:"Perplexity AI",d:"附出處的 AI 搜尋與研究",u:"https://www.perplexity.ai/",i:"P"},
  {id:"notebook",c:"ai",t:"NotebookLM",d:"用自己的文件做研究與筆記",u:"https://notebooklm.google.com/",i:"▤"},
+ {id:"copilot-cloud",c:"ai",t:"Microsoft Copilot 雲端",d:"Microsoft Copilot 雲端 AI 助理入口",u:"https://copilot.cloud.microsoft/home?lhredirected=1&fromcode=cmmyr718qsb&es=AutoSignIn&redirfrom=userTypeCookie&redirfrom=cosmicRingCookie",i:"✦"},
  {id:"writeai",c:"ai",t:"寫作 AI 工具專區",d:"Perplexity、Gamma、Napkin AI、ElevenLabs 等",u:"AITopic/WritingAIPorta.html",i:"✍️"},
 
  {id:"copilot",c:"general-ai",t:"Microsoft Copilot",d:"Microsoft 提供的 AI 助理",u:"https://www.microsoft.com/zh-tw/copilot",i:"✦"},
@@ -259,6 +260,7 @@ const DEFAULTS=[
 
  {id:"paperpal",c:"writing",t:"Paperpal",d:"學術寫作與論文編修工具",u:"https://paperpal.com/home-v4?gad_source=1&gad_campaignid=20526302782&gbraid=0AAAAABhGpQUszMInUO5AE9lAak8eXaosM&gclid=CjwKCAiA54PZBhAqEiwAqaOYd3-x75blZ1yzdJZUO3QggVLo-eCn51ayWfM8e0XNDzUWuvyzhYTxDRoCWhUQAvD_BwE",i:"✍️"},
  {id:"ntsu-eeclass",c:"learning",t:"NTSU ee-Class",d:"國立體育大學 ee-Class 課程與學習平台",u:"https://eeclass2.ntsu.edu.tw/",i:"🎓"},
+ {id:"ntsu-portal",c:"learning",t:"NTSU Portal",d:"國立體育大學入口平台",u:"https://one.ntsu.edu.tw/portal/",i:"🎓"},
 
  {id:"clintool",c:"clinic",t:"臨床工具集",d:"急診醫學計算機與處置指引",u:"https://cgmherlink-hub.github.io/ClinicalTool/",i:"🩺",star:1},
  {id:"report",c:"clinic",t:"廠區報備",d:"臨場健康服務與報備資料管理",u:"https://cgmherlink-hub.github.io/ReportData/",i:"📋"},
@@ -294,15 +296,16 @@ const DEFAULTS=[
  {id:"stock",c:"web",t:"Yahoo! 股市",d:"台股、美股與財經新聞",u:"https://tw.stock.yahoo.com/",i:"📈"}
 ];
 const NEW_DEFAULT_IDS=new Set([
- "copilot","huggingface","consensus","semantic-scholar","scispace",
+ "copilot","copilot-cloud","huggingface","consensus","semantic-scholar","scispace",
  "researchrabbit","connected-papers","elicit","paperpal","ntsu-eeclass",
+ "ntsu-portal",
  "irb-main","hrpms","department-lnke","cgmhim-home","drdeltachen-home"
 ]);
 const WS_API_URL="https://script.google.com/macros/s/AKfycbx-GzQCysu0nQU0V586ihU6q9JuyHnkniND8v5nsNorKQdUOvhHSQNXqxD-rN11lwT-/exec";
 
 /* ---------- state ---------- */
 const KEY="jimmy_msn_portal_v1";
-const CATALOG_VERSION=3;
+const CATALOG_VERSION=4;
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const urlKey=u=>{try{const x=new URL(u,location.href);return(x.origin+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return String(u||"").split(/[?#]/)[0].replace(/\/+$/,"").toLowerCase()}};
